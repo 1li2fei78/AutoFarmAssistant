@@ -1,0 +1,6 @@
+# Auto Farm Assistant
+
+bin/
+obj/
+.env
+*.user
