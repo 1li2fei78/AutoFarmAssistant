@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>AutoFarmAssistant</AssemblyName>
+    <RootNamespace>AutoFarmAssistant</RootNamespace>
+    <Version>1.4.2</Version>
+    <Authors>DeepSeek</Authors>
+    <Product>Auto Farm Assistant</Product>
+    <Description>Fully automatic planting, watering, and harvesting, with giant crop protection.</Description>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- AssemblyInfo.cs provides the TargetFramework attribute explicitly. -->
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <!--
+    Pass the game and SMAPI directories on the command line, for example:
+      dotnet build -c Release -p:GamePath="C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley" -p:SmapiPath="C:\path\to\smapi"
+    The paths can also be supplied through the STARDEW_VALLEY_GAME_PATH and STARDEW_SMAPI_PATH environment variables.
+  -->
+  <PropertyGroup>
+    <GamePath Condition="'$(GamePath)' == ''">$(STARDEW_VALLEY_GAME_PATH)</GamePath>
+    <SmapiPath Condition="'$(SmapiPath)' == ''">$(STARDEW_SMAPI_PATH)</SmapiPath>
+  </PropertyGroup>
+
+  <Target Name="ValidateReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GamePath)' == ''" Text="GamePath is required. Set it with -p:GamePath=... or the STARDEW_VALLEY_GAME_PATH environment variable." />
+    <Error Condition="'$(SmapiPath)' == ''" Text="SmapiPath is required. Set it with -p:SmapiPath=... or the STARDEW_SMAPI_PATH environment variable." />
+    <Error Condition="!Exists('$(GamePath)\Stardew Valley.dll')" Text="Could not find Stardew Valley.dll under '$(GamePath)'." />
+    <Error Condition="!Exists('$(SmapiPath)\StardewModdingAPI.dll')" Text="Could not find StardewModdingAPI.dll under '$(SmapiPath)'." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="Stardew Valley">
+      <HintPath>$(GamePath)\Stardew Valley.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="StardewValley.GameData">
+      <HintPath>$(GamePath)\StardewValley.GameData.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(GamePath)\MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="xTile">
+      <HintPath>$(GamePath)\xTile.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="StardewModdingAPI">
+      <HintPath>$(SmapiPath)\StardewModdingAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
