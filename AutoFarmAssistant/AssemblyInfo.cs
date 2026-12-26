@@ -1,0 +1,3 @@
+using System.Runtime.Versioning;
+
+[assembly: TargetFramework(".NETCoreApp,Version=v6.0", FrameworkDisplayName = "")]
