@@ -1,0 +1,21 @@
+{
+  "StartKeybind": "F8",
+  "StopKeybind": "F9",
+  "SettingsKeybind": "F10",
+  "FishingKeybind": "F7",
+  "ScheduleEnabled": false,
+  "ScheduleTime": 1200,
+  "IntervalMilliseconds": 500,
+  "MaxActionsPerPass": 250,
+  "HarvestCrops": true,
+  "WaterCrops": true,
+  "PlantSeeds": true,
+  "ReplaceDeadCrops": true,
+  "IncludeGardenPots": true,
+  "ExtraLocationNames": [],
+  "PreferredSeedItemId": "",
+  "ShowHudMessages": true,
+  "VerboseLogging": false,
+  "ChestOverflowEnabled": true,
+  "ChestSearchRadius": 640
+}
